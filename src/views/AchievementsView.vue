@@ -42,7 +42,7 @@ const recap = [
 
       <div class="grid grid-3">
         <article v-for="(a, i) in filtered" :key="a.title" class="ach card" v-reveal="{ delay: (i % 3) * 70 }">
-          <div class="ach__media">
+          <div class="ach__media" v-lightbox>
             <img :src="a.img" :alt="a.title" loading="lazy" />
             <span class="ach__ribbon"><i class="fa-solid fa-trophy"></i></span>
           </div>

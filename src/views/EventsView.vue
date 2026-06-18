@@ -20,7 +20,7 @@ function month(d) { return new Date(d).toLocaleDateString('id-ID', { month: 'sho
     <div class="container">
       <div class="events">
         <article v-for="(e, i) in events" :key="e.title" class="event card" v-reveal="{ delay: (i % 2) * 100 }">
-          <div class="event__media">
+          <div class="event__media" v-lightbox>
             <img :src="e.img" :alt="e.title" loading="lazy" />
             <div class="event__date">
               <strong>{{ day(e.date) }}</strong>

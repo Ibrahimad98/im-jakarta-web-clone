@@ -3,10 +3,14 @@ import HeroSlider from '@/components/ui/HeroSlider.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import StatCounter from '@/components/ui/StatCounter.vue'
 import NewsCard from '@/components/ui/NewsCard.vue'
-import { features, whyUs, stats, teachers, achievements, news, testimonials } from '@/data/content.js'
+import { features, whyUs, stats, achievements, news, testimonials } from '@/data/content.js'
 import { school } from '@/data/site.js'
 
-const topTeachers = teachers.slice(0, 4)
+const teacherPillars = [
+  { title: 'Pendekatan Ramah Anak', img: '/assets/img/guru-ramah-anak.jpg', text: 'Mengajar dengan dedikasi tinggi dan menghargai keunikan setiap murid.' },
+  { title: 'Kolaborasi Tim Profesional', img: '/assets/img/guru-kolaborasi.jpg', text: 'Komunikasi terbuka serta pelatihan rutin untuk mutu pengajaran terbaik.' },
+  { title: 'Pembentukan Karakter Islami', img: '/assets/img/guru-karakter.jpg', text: 'Menjadi teladan ibadah, kedisiplinan, dan karakter Islami bagi murid.' },
+]
 const topNews = news.slice(0, 3)
 </script>
 
@@ -36,7 +40,7 @@ const topNews = news.slice(0, 3)
   <!-- ABOUT / WELCOME -->
   <section class="section about">
     <div class="container about__grid">
-      <div class="about__media" v-reveal>
+      <div class="about__media" v-reveal v-lightbox>
         <img src="/assets/img/welcome.jpg" :alt="school.name" />
         <div class="about__exp">
           <strong>20+</strong>
@@ -113,15 +117,14 @@ const topNews = news.slice(0, 3)
           title="Pendidik yang Mengajar dengan Hati"
           lead="Guru profesional dan berdedikasi yang menggabungkan ilmu, empati, dan kreativitas."
         />
-        <RouterLink to="/tenaga-pendidik" class="btn btn--outline sec-head__cta">Semua Guru</RouterLink>
+        <RouterLink to="/tenaga-pendidik" class="btn btn--outline sec-head__cta">Selengkapnya</RouterLink>
       </div>
-      <div class="grid grid-4">
-        <article v-for="(t, i) in topTeachers" :key="t.name" class="teacher card" v-reveal="{ delay: i * 80 }">
-          <div class="teacher__photo"><img :src="t.img" :alt="t.name" loading="lazy" /></div>
+      <div class="grid grid-3">
+        <article v-for="(t, i) in teacherPillars" :key="t.title" class="teacher card" v-reveal="{ delay: i * 80 }">
+          <div class="teacher__photo" v-lightbox><img :src="t.img" :alt="t.title" loading="lazy" /></div>
           <div class="teacher__body">
-            <span class="tag">{{ t.subject }}</span>
-            <h3>{{ t.name }}</h3>
-            <p>{{ t.role }}</p>
+            <h3>{{ t.title }}</h3>
+            <p>{{ t.text }}</p>
           </div>
         </article>
       </div>
@@ -141,7 +144,7 @@ const topNews = news.slice(0, 3)
       </div>
       <div class="grid grid-3">
         <article v-for="(a, i) in achievements.slice(0, 6)" :key="a.title" class="ach card" v-reveal="{ delay: (i % 3) * 80 }">
-          <img :src="a.img" :alt="a.title" loading="lazy" />
+          <img :src="a.img" :alt="a.title" loading="lazy" v-lightbox />
           <div class="ach__body">
             <span class="tag">{{ a.tag }}</span>
             <h3>{{ a.title }}</h3>

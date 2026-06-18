@@ -172,16 +172,56 @@ export const events = [
   },
 ]
 
-export const gallery = [
-  { img: '/assets/img/hero-1.png', cap: 'Assembly Tahunan' },
-  { img: '/assets/img/hero-2.png', cap: 'Super Camp' },
-  { img: '/assets/img/hero-3.png', cap: 'Kegiatan Belajar' },
-  { img: '/assets/img/hero-4.png', cap: 'Field Trip' },
-  { img: '/assets/img/news-1.jpg', cap: 'Lomba Kreativitas' },
-  { img: '/assets/img/news-2.jpg', cap: 'Wisuda Angkatan 19' },
-  { img: '/assets/img/news-5.jpg', cap: 'Arabic & English Day' },
-  { img: '/assets/img/parallax.jpg', cap: 'Suasana Sekolah' },
+// Album galeri — judul, tanggal, dan momen mengikuti dokumentasi kegiatan sekolah.
+// Daftar foto tiap album dihasilkan otomatis (lihat album-manifest.js).
+import albumPhotos from './album-manifest.js'
+
+const albums = [
+  { id: 'a01', slug: 'lomba-menggambar-rumahku-indonesia', cap: 'Lomba Menggambar “Rumahku Indonesia”', date: '2026-06-15', cat: 'Kegiatan', desc: 'Murid menuangkan imajinasi tentang Indonesia melalui kanvas dalam lomba menggambar yang penuh warna dan semangat.' },
+  { id: 'a02', slug: 'wisuda-angkatan-19-2026', cap: 'Angkatan 19 Resmi Lulus pada Wisuda 2026', date: '2026-06-05', cat: 'Akademik', desc: 'Prosesi wisuda yang haru dan membanggakan menandai babak baru perjalanan para lulusan.' },
+  { id: 'a03', slug: 'angkatan-xix-lulus-100-persen', cap: 'Angkatan XIX Lulus 100 Persen', date: '2026-05-28', cat: 'Akademik', desc: 'Seluruh murid kelas VI dinyatakan lulus dengan capaian akademik dan karakter yang membanggakan.' },
+  { id: 'a04', slug: 'idul-adha-pendidikan-karakter', cap: 'Idul Adha: Momentum Pendidikan Karakter', date: '2026-06-07', cat: 'Keagamaan', desc: 'Perayaan Idul Adha menjadi sarana menanamkan nilai keikhlasan, berbagi, dan kepedulian.' },
+  { id: 'a05', slug: 'haflah-takrim-2026', cap: 'Haflah Takrim 2026 yang Penuh Haru', date: '2026-06-02', cat: 'Keagamaan', desc: 'Apresiasi atas pencapaian murid dalam tahfizh dan pembinaan keislaman sepanjang tahun.' },
+  { id: 'a06', slug: 'edukasi-menjaga-diri', cap: 'Bekali Siswa Edukasi Menjaga Diri', date: '2026-05-13', cat: 'Kegiatan', desc: 'Edukasi penting yang membekali murid untuk mengenali dan menjaga diri dengan bijak.' },
+  { id: 'a07', slug: 'assembly-2026-kalibata-city', cap: 'Assembly 2026 di Kalibata City', date: '2026-05-20', cat: 'Kegiatan', desc: 'Murid tampil memukau dalam gelaran assembly tahunan yang meriah.' },
+  { id: 'a08', slug: 'halalbihalal-imj-2026', cap: 'Halalbihalal Keluarga Besar IMJ 2026', date: '2026-04-04', cat: 'Keagamaan', desc: 'Momen mempererat silaturahmi antara guru, murid, dan orang tua di bulan Syawal.' },
+  { id: 'a09', slug: 'sholat-idul-fitri-2026', cap: 'Sholat Idul Fitri 2026', date: '2026-03-21', cat: 'Keagamaan', desc: 'Pelaksanaan sholat Idul Fitri bersama keluarga besar sekolah dengan khidmat.' },
+  { id: 'a10', slug: 'itikaf-ramadhan-1447h', cap: 'I’tikaf Ramadhan 1447 H', date: '2026-03-13', cat: 'Keagamaan', desc: 'Membina kedekatan dengan Al-Qur’an dan ibadah di malam-malam Ramadhan.' },
+  { id: 'a11', slug: 'tka-2026-literasi-numerasi', cap: 'TKA 2026: Uji Literasi & Numerasi', date: '2026-03-10', cat: 'Akademik', desc: 'Tes Kemampuan Akademik mengukur capaian literasi dan numerasi murid.' },
+  { id: 'a12', slug: 'penutupan-pesantren-ramadhan', cap: 'Penutupan Pesantren Ramadhan', date: '2026-03-10', cat: 'Keagamaan', desc: 'Rangkaian pesantren Ramadhan ditutup dengan kegiatan buka puasa bersama.' },
+  { id: 'a13', slug: 'pesantren-ramadhan', cap: 'Pesantren Ramadhan', date: '2026-03-08', cat: 'Keagamaan', desc: 'Pembinaan keislaman intensif yang menumbuhkan kecintaan murid pada ibadah.' },
+  { id: 'a14', slug: 'sosiodrama', cap: 'Sosiodrama', date: '2026-03-05', cat: 'Kegiatan', desc: 'Pembelajaran lewat sosiodrama yang melatih empati, kerja sama, dan kepercayaan diri.' },
+  { id: 'a15', slug: 'tarhib-ramadhan-1447h', cap: 'Tarhib Ramadhan 1447 H', date: '2026-02-28', cat: 'Keagamaan', desc: 'Menyambut datangnya bulan suci Ramadhan dengan penuh semangat dan kegembiraan.' },
+  { id: 'a16', slug: 'bazar-murah-kepedulian', cap: 'Bazar Murah: Perkuat Nilai Kepedulian', date: '2026-02-06', cat: 'Kegiatan', desc: 'Kegiatan bazar murah yang menanamkan nilai kepedulian dan berbagi kepada sesama.' },
+  { id: 'a17', slug: 'pramuka-feeling-warna', cap: 'Pramuka: Mengenal Emosi Lewat Feeling Warna', date: '2026-02-04', cat: 'Ekstrakurikuler', desc: 'Kegiatan pramuka yang mengenalkan murid pada pengelolaan emosi melalui permainan warna.' },
+  { id: 'a18', slug: 'seminar-generasi-alpha', cap: 'Seminar Pendidikan Generasi Alpha', date: '2026-02-01', cat: 'Kegiatan', desc: 'Wawasan mendidik generasi Alpha di tengah perkembangan teknologi dan zaman.' },
+  { id: 'a19', slug: 'kegiatan-pramuka-imj', cap: 'Kegiatan Pramuka SDIT Insan Mandiri', date: '2026-01-29', cat: 'Ekstrakurikuler', desc: 'Latihan pramuka yang menumbuhkan kemandirian, disiplin, dan kerja sama murid.' },
+  { id: 'a20', slug: 'pembiasaan-potong-kuku', cap: 'Pembiasaan Potong Kuku di Sekolah', date: '2026-01-28', cat: 'Kegiatan', desc: 'Pembiasaan kebersihan diri sebagai bagian dari pembentukan karakter bersih.' },
+  { id: 'a21', slug: 'extracurricular-fair-2026', cap: 'Extracurricular Fair 2026', date: '2026-01-24', cat: 'Ekstrakurikuler', desc: 'Pameran ekstrakurikuler memperkenalkan beragam pilihan kegiatan untuk mengembangkan bakat murid.' },
+  { id: 'a22', slug: 'kick-off-semester-2', cap: 'Kick-Off Semester 2', date: '2026-01-06', cat: 'Kegiatan', desc: 'Membuka semester baru dengan semangat dan motivasi belajar yang segar.' },
+  { id: 'a23', slug: 'rapat-kerja-guru-2025', cap: 'Rapat Kerja Guru 2025', date: '2025-12-20', cat: 'Kegiatan', desc: 'Konsolidasi dan perencanaan program oleh dewan guru demi mutu pendidikan terbaik.' },
+  { id: 'a24', slug: 'observasi-calon-murid-baru', cap: 'Observasi Calon Murid Baru', date: '2025-12-16', cat: 'Akademik', desc: 'Tahapan observasi yang ramah anak dalam proses penerimaan murid baru.' },
+  { id: 'a25', slug: 'seminar-terapi-stem-cell', cap: 'Seminar Terapi Stem Cell', date: '2025-12-15', cat: 'Kegiatan', desc: 'Seminar edukatif bersama narasumber yang memperluas wawasan warga sekolah.' },
+  { id: 'a26', slug: 'futsal-u-10-fivefeo-2025', cap: 'Futsal U-10 di FIVEFEO Challenge 2025', date: '2025-12-15', cat: 'Prestasi', desc: 'Tim futsal U-10 menunjukkan semangat sportivitas di ajang FIVEFEO Challenge 2025.' },
+  { id: 'a27', slug: 'class-meeting-2025', cap: 'Class Meeting 2025', date: '2025-12-18', cat: 'Kegiatan', desc: 'Ajang kompetisi antar kelas yang seru untuk mempererat kebersamaan murid.' },
+  { id: 'a28', slug: 'imj-fest-2025', cap: 'IMJ Fest 2025', date: '2025-12-12', cat: 'Kegiatan', desc: 'Festival sekolah yang menampilkan kreativitas, seni, dan kebersamaan seluruh warga sekolah.' },
+  { id: 'a29', slug: 'hari-guru-nasional-2025', cap: 'Peringatan Hari Guru Nasional 2025', date: '2025-11-25', cat: 'Kegiatan', desc: 'Penghormatan dan apresiasi murid kepada para guru di Hari Guru Nasional.' },
+  { id: 'a30', slug: 'super-camp-2025', cap: 'Super Camp 2025, Cisarua Bogor', date: '2025-11-12', cat: 'Kegiatan', desc: 'Perkemahan karakter yang menumbuhkan keteladanan, persahabatan, dan kecintaan pada alam.' },
+  { id: 'a31', slug: 'belajar-keuangan-kemenkeu', cap: 'Belajar Keuangan Negara Bersama Kemenkeu RI', date: '2025-11-05', cat: 'Akademik', desc: 'Pengalaman belajar langsung tentang keuangan negara bersama Kementerian Keuangan RI.' },
+  { id: 'a32', slug: 'field-trip-pelita-desa-2025', cap: 'Field Trip Pelita Desa, Bogor', date: '2025-10-28', cat: 'Kegiatan', desc: 'Belajar bertani, beternak, dan bekerja sama langsung di tengah alam terbuka.' },
+  { id: 'a33', slug: 'orientasi-orang-tua-2025', cap: 'Orientasi Orang Tua 2025', date: '2025-07-12', cat: 'Kegiatan', desc: 'Membangun sinergi sekolah dan orang tua sejak awal tahun ajaran baru.' },
 ]
+
+// Lengkapi setiap album dengan cover + seluruh foto dari manifes.
+export const gallery = albums.map((a) => {
+  const files = albumPhotos[a.id] || []
+  const photos = files.map((f) => `/assets/img/galeri/${a.id}/${f}`)
+  return { ...a, photos, img: photos[0] || '', count: photos.length }
+})
+
+export function getAlbum(slug) {
+  return gallery.find((g) => g.slug === slug)
+}
 
 export const testimonials = [
   {

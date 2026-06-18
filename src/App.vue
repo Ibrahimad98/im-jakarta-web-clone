@@ -3,6 +3,7 @@ import TheNavbar from '@/components/layout/TheNavbar.vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.vue'
 import ScrollTop from '@/components/layout/ScrollTop.vue'
+import TheLightbox from '@/components/ui/TheLightbox.vue'
 </script>
 
 <template>
@@ -19,6 +20,7 @@ import ScrollTop from '@/components/layout/ScrollTop.vue'
   <TheFooter />
   <FloatingWhatsApp />
   <ScrollTop />
+  <TheLightbox />
 </template>
 
 <style>

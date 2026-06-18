@@ -6,6 +6,7 @@ import EventsView from '@/views/EventsView.vue'
 import NewsView from '@/views/NewsView.vue'
 import NewsDetailView from '@/views/NewsDetailView.vue'
 import GalleryView from '@/views/GalleryView.vue'
+import GalleryAlbumView from '@/views/GalleryAlbumView.vue'
 import AchievementsView from '@/views/AchievementsView.vue'
 import SpmbView from '@/views/SpmbView.vue'
 import FaqView from '@/views/FaqView.vue'
@@ -20,6 +21,7 @@ const routes = [
   { path: '/artikel', name: 'news', component: NewsView, meta: { title: 'Artikel & Berita' } },
   { path: '/artikel/:slug', name: 'news-detail', component: NewsDetailView, meta: { title: 'Artikel' } },
   { path: '/galeri', name: 'gallery', component: GalleryView, meta: { title: 'Galeri' } },
+  { path: '/galeri/:slug', name: 'gallery-album', component: GalleryAlbumView, meta: { title: 'Album Galeri' } },
   { path: '/prestasi', name: 'achievements', component: AchievementsView, meta: { title: 'Prestasi Siswa' } },
   { path: '/spmb', name: 'spmb', component: SpmbView, meta: { title: 'SPMB Online' } },
   { path: '/faq', name: 'faq', component: FaqView, meta: { title: 'FAQ' } },
